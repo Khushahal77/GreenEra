@@ -1,0 +1,55 @@
+const Service = require('../models/Service');
+
+// @desc    Get all services
+// @route   GET /api/services
+// @access  Public
+const getServices = async (req, res) => {
+  try {
+    const services = await Service.find({});
+    res.json(services);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc    Create a service
+// @route   POST /api/services
+// @access  Private/Admin
+const createService = async (req, res) => {
+  try {
+    const { name, type, pricing, frequency, description } = req.body;
+
+    const service = new Service({
+      name,
+      type,
+      pricing,
+      frequency,
+      description
+    });
+
+    const createdService = await service.save();
+    res.status(201).json(createdService);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc    Check service availability
+// @route   POST /api/services/check
+// @access  Public
+const checkAvailability = async (req, res) => {
+  try {
+    const { zipCode, type } = req.body;
+    // Mock availability check
+    if (zipCode && zipCode.startsWith('000')) {
+       return res.status(400).json({ available: false, message: 'Service not available in this area' });
+    }
+    
+    const services = await Service.find(type ? { type } : {});
+    res.json({ available: true, services });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+module.exports = { getServices, createService, checkAvailability };
