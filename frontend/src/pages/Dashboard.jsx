@@ -183,7 +183,7 @@ const Dashboard = () => {
                     <div className="flex items-center gap-4">
                       {report.imageUrl && (
                         <div className="h-12 w-12 rounded-md overflow-hidden flex-shrink-0">
-                          <img src={`http://localhost:5000${report.imageUrl}`} alt="Report" className="h-full w-full object-cover" onError={(e) => e.target.style.display = 'none'} />
+                          <img src={`${import.meta.env.VITE_API_URL ? import.meta.env.VITE_API_URL.replace('/api', '') : 'http://localhost:5000'}${report.imageUrl}`} alt="Report" className="h-full w-full object-cover" onError={(e) => e.target.style.display = 'none'} />
                         </div>
                       )}
                       <div>

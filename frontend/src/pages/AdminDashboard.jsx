@@ -132,10 +132,10 @@ const AdminDashboard = () => {
                 {/* Image */}
                 <div
                   className="h-48 bg-gray-100 cursor-pointer relative group"
-                  onClick={() => setSelectedImage(`http://localhost:5000${report.imageUrl}`)}
+                  onClick={() => setSelectedImage(`${import.meta.env.VITE_API_URL ? import.meta.env.VITE_API_URL.replace('/api', '') : 'http://localhost:5000'}${report.imageUrl}`)}
                 >
                   <img
-                    src={`http://localhost:5000${report.imageUrl}`}
+                    src={`${import.meta.env.VITE_API_URL ? import.meta.env.VITE_API_URL.replace('/api', '') : 'http://localhost:5000'}${report.imageUrl}`}
                     alt="Waste report"
                     className="w-full h-full object-cover"
                     onError={(e) => { e.target.style.display = 'none'; }}
